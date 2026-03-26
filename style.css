@@ -1,0 +1,278 @@
+:root {
+  --bg-color: #f0f4f8;
+  --text-color: #333333;
+  --green-color: #2e7d32; /* Hijau Kontras */
+  --red-color: #c62828; /* Merah Kontras */
+  --blue-color: #1976d2; /* Biru Kontras */
+  --orange-color: #ef6c00;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 18px; /* Font besar agar mudah dibaca */
+  line-height: 1.5;
+  /* Beri ruang di bawah agar tidak tertutup nav bar */
+  padding-bottom: 80px;
+}
+
+/* Header */
+.header {
+  background-color: var(--blue-color);
+  color: var(--white);
+  padding: 18px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.container {
+  padding: 15px;
+  max-width: 600px; /* Lebar maksimal menyerupai tablet/HP */
+  margin: 0 auto;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.3s;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kartu / Kotak */
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 22px;
+  color: #444;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.card-ringkasan {
+  text-align: center;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+.value-blue {
+  color: var(--blue-color);
+}
+.value-green {
+  color: var(--green-color);
+}
+.value-yellow {
+  color: #d84315;
+}
+
+/* Tombol */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-green {
+  background-color: var(--green-color);
+}
+.btn-red {
+  background-color: var(--red-color);
+}
+.btn-blue {
+  background-color: var(--blue-color);
+}
+.btn-sync {
+  background-color: var(--orange-color);
+}
+
+/* Form Elements */
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: #555;
+  margin-top: 15px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 18px;
+  background-color: #fafafa;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue-color);
+  outline: none;
+  background-color: var(--white);
+}
+
+/* Tabel */
+.table-container {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 300px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 8px;
+  text-align: left;
+  font-size: 16px;
+}
+
+th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: white;
+  display: inline-block;
+  font-weight: bold;
+}
+.badge-masuk {
+  background-color: var(--green-color);
+}
+.badge-keluar {
+  background-color: var(--red-color);
+}
+
+/* Laporan */
+.laporan-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #ccc;
+  padding: 15px 0;
+  font-size: 18px;
+}
+.laporan-row strong {
+  font-size: 20px;
+}
+.total-untung {
+  border-bottom: none;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 2px solid #ddd;
+}
+
+/* Sinkronisasi */
+.sync-container {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 2px dashed #ccc;
+}
+#sync-status {
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* Navigasi Bawah / Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--white);
+  display: flex;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid #ddd;
+  z-index: 100;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  flex: 1;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  cursor: pointer;
+  border-top: 4px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-icon {
+  font-size: 24px;
+  margin-bottom: 3px;
+}
+
+.nav-item.active {
+  color: var(--blue-color);
+  border-top-color: var(--blue-color);
+  font-weight: bold;
+}
+.nav-item.active .nav-icon {
+  transform: scale(1.1);
+}

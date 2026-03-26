@@ -1,0 +1,16 @@
+{
+  "name": "Catatan Tani",
+  "short_name": "TaniApp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "description": "Sistem Pencatatan Persediaan dan Uang Kelompok Tani",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3661/3661136.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

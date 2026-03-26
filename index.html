@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Buku Catatan Tani</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="header" id="app-header">Beranda</div>
+
+    <div class="container" id="main-container">
+      <!-- ==================== BERANDA ==================== -->
+      <div id="beranda" class="section active">
+        <!-- Kartu Ringkasan -->
+        <div class="card card-ringkasan">
+          <h3>Sisa Uang Kas Kelompok</h3>
+          <div class="value value-blue" id="sisa-uang">Rp 0</div>
+        </div>
+        <div class="card card-ringkasan">
+          <h3>Total Stok Pupuk & Benih</h3>
+          <div class="value value-green" id="total-pupuk">0 Sak/Bungkus</div>
+        </div>
+        <div class="card card-ringkasan">
+          <h3>Total Hasil Panen Terkumpul</h3>
+          <div class="value value-yellow" id="total-panen">0 Kg</div>
+        </div>
+
+        <!-- Tombol Cepat -->
+        <button class="btn btn-green" onclick="goToUang('Masuk')">
+          💰 Catat Uang Masuk
+        </button>
+        <button class="btn btn-red" onclick="goToUang('Keluar')">
+          💸 Catat Uang Keluar
+        </button>
+        <button class="btn btn-blue" onclick="nav('gudang', 'Gudang Stok')">
+          📦 Catat Barang Gudang
+        </button>
+
+        <!-- Peringatan Cloud -->
+        <div class="sync-container">
+          <button class="btn btn-sync" onclick="syncData()">
+            🔄 Sinkronisasi ke Cloud
+          </button>
+          <p id="sync-status">Belum ada catatan baru yang perlu dikirim.</p>
+        </div>
+      </div>
+
+      <!-- ==================== GUDANG ==================== -->
+      <div id="gudang" class="section">
+        <div class="card">
+          <h3>Catat Barang di Gudang</h3>
+          <form id="form-gudang">
+            <label>Tanggal</label>
+            <input type="date" id="gudang-tgl" required />
+
+            <label>Mau catat apa?</label>
+            <select id="gudang-kategori">
+              <option value="Sarana Tani">Pupuk / Benih (Sarana Tani)</option>
+              <option value="Hasil Panen">Hasil Panen (Padi/Jagung dll)</option>
+            </select>
+
+            <label>Nama Barang / Nama Panen</label>
+            <input
+              type="text"
+              id="gudang-nama"
+              placeholder="Contoh: Pupuk Urea / Padi Ciherang"
+              required
+            />
+
+            <label>Barang ini Masuk atau Keluar?</label>
+            <select id="gudang-status">
+              <option value="Masuk">Masuk (Tambah Stok)</option>
+              <option value="Keluar">Keluar (Pakai/Kurangi Stok)</option>
+            </select>
+
+            <label>Berapa banyak jumlahnya?</label>
+            <input
+              type="number"
+              id="gudang-jumlah"
+              placeholder="Contoh: 50"
+              required
+            />
+
+            <button type="submit" class="btn btn-blue">
+              ✔️ Simpan Catatan Barang
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Catatan Barang Terbaru (Belum di-Cloud)</h3>
+          <div class="table-container">
+            <table id="tabel-gudang">
+              <thead>
+                <tr>
+                  <th>Tgl</th>
+                  <th>Barang</th>
+                  <th>Status</th>
+                  <th>Jml</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== UANG KAS ==================== -->
+      <div id="uang" class="section">
+        <div class="card">
+          <h3 id="form-uang-title">Catat Uang atau Biaya</h3>
+          <form id="form-uang">
+            <label>Tanggal</label>
+            <input type="date" id="uang-tgl" required />
+
+            <label>Uang Masuk atau Keluar?</label>
+            <select id="uang-jenis">
+              <option value="Masuk">Uang Masuk (Ada Pemasukan)</option>
+              <option value="Keluar">
+                Uang Keluar (Keluar Uang/Beli-beli)
+              </option>
+            </select>
+
+            <label>Pakai Uang Siapa / Dapatnya Dari Mana?</label>
+            <select id="uang-sumber">
+              <option value="Kas Kelompok">Dari Uang Kas Kelompok</option>
+              <option value="Uang Pribadi">
+                Dari Uang Pribadi Saya Sendiri
+              </option>
+            </select>
+
+            <label>Untuk Keperluan Apa / Keterangan?</label>
+            <input
+              type="text"
+              id="uang-ket"
+              placeholder="Contoh: Jual Gabah / Beli Pupuk Urea"
+              required
+            />
+
+            <label>Berapa Rupiah Jumlahnya?</label>
+            <input
+              type="number"
+              id="uang-nominal"
+              placeholder="Contoh: 150000"
+              required
+            />
+
+            <button type="submit" class="btn btn-blue">
+              ✔️ Simpan Catatan Uang
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Catatan Uang Terbaru (Belum di-Cloud)</h3>
+          <div class="table-container">
+            <table id="tabel-uang">
+              <thead>
+                <tr>
+                  <th>Tgl</th>
+                  <th>Ket</th>
+                  <th>Jenis</th>
+                  <th>Nilai (Rp)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== LAPORAN ==================== -->
+      <div id="laporan" class="section">
+        <div class="card">
+          <h3>Perkiraan Keuntungan Bersih (Semua Catatan)</h3>
+          <p style="font-size: 14px; color: #555; text-align: center">
+            (Total Pemasukan dikurangi Total Pengeluaran)
+          </p>
+
+          <div class="laporan-row">
+            <span>Total Pemasukan (Jual/Hasil):</span>
+            <strong id="lap-masuk" style="color: var(--green-color)"
+              >Rp 0</strong
+            >
+          </div>
+          <div class="laporan-row">
+            <span>Total Pengeluaran (Beli/Modal):</span>
+            <strong id="lap-keluar" style="color: var(--red-color)"
+              >Rp 0</strong
+            >
+          </div>
+          <div class="laporan-row total-untung">
+            <span style="font-size: 20px">Untung Bersih (Kotor):</span>
+            <strong id="lap-untung" style="color: var(--primary)">Rp 0</strong>
+          </div>
+          <p
+            style="
+              font-size: 13px;
+              text-align: center;
+              color: #888;
+              margin-top: 10px;
+            "
+          >
+            *Keuntungan bersih ini dihitung dari seluruh catatan uang yang telah
+            dimasukkan.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="nav('beranda', 'Beranda')">
+        <div class="nav-icon">🏠</div>
+        Beranda
+      </div>
+      <div class="nav-item" onclick="nav('gudang', 'Gudang Stok')">
+        <div class="nav-icon">📦</div>
+        Gudang
+      </div>
+      <div class="nav-item" onclick="nav('uang', 'Uang Kas')">
+        <div class="nav-icon">💵</div>
+        Kas Uang
+      </div>
+      <div class="nav-item" onclick="nav('laporan', 'Laporan')">
+        <div class="nav-icon">📊</div>
+        Laporan
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
